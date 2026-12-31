@@ -22,6 +22,6 @@ limit 10;
 
 -- Q4. Overall, how much do NJ hospitals bill compared to what they are actually paid?
 -- (weighted by number of patients)
-select round(sum("Avg_Submtd_Cvrd_Chrg" * "Tot_Dschrgs")
-           / sum("Avg_Tot_Pymt_Amt" * "Tot_Dschrgs"), 1) as charge_to_payment
+select round((sum("Avg_Submtd_Cvrd_Chrg" * "Tot_Dschrgs")
+            / sum("Avg_Tot_Pymt_Amt" * "Tot_Dschrgs"))::numeric, 1) as charge_to_payment
 from nj_hospital_charges;
